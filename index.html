@@ -4,39 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Watch movies and shows: getting started</title>
+<meta name="theme-color" content="#0d3a57">
+<title>Getting started</title>
 <style>
-  body { font: 17px/1.55 system-ui, -apple-system, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; background: #fafafa; }
-  h1 { font-size: 1.8rem; }
-  h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .2rem; }
-  a { color: #0060df; }
-  .note { background: #eef4ff; border-radius: 8px; padding: .6rem .9rem; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #111; color: #eee; }
-    h2 { border-color: #333; }
-    a { color: #6ab0ff; }
-    .note { background: #1a2333; }
+  /* Deep sea, matching bentobox's Homepage theme */
+  :root { --sky: #4fc1ff; --foam: #b3ecff; --ink: #e6f7ff; --muted: #8fb8cf; --sand: #d6b77a; }
+  * { box-sizing: border-box; min-width: 0; }
+  html {
+    background: linear-gradient(180deg, #0d3a57 0%, #0a2c46 35%, #08223a 65%, #051628 100%) fixed;
+    min-height: 100%;
   }
+  body {
+    margin: 0; padding: 4.5rem 1rem 5rem;
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink); overflow-x: clip;
+  }
+  main { max-width: 34rem; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* Ocean art: waves on top, sand at the bottom */
+  body::before, body::after {
+    position: fixed; left: 0; width: 100%; overflow: hidden; white-space: pre;
+    font: 12px/1.2 Menlo, Consolas, monospace; pointer-events: none; z-index: 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  body::before {
+    top: 0; opacity: .45;
+    content: "                         |\\\A                          | \\\A                       ___|__\\___\A                       \\________/\A _,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,__,.-'~'-.,_";
+    background-image: linear-gradient(180deg, #e0f7ff 0%, #b3ecff 60%, #7fdbff 100%);
+  }
+  body::after {
+    bottom: 0; opacity: .4;
+    content: "     .   ,     .      *      ,   .      .   ,     .      *      ,   .      .   ,     .      *      ,   .      .   ,     .      *      ,   . \A _.--''--.____.--'''--.___.--''--.___.--''--.____.--'''--.___.--''--.___.--''--.____.--'''--.___.--''--.___.--''--.____.--'''--.___.--''--.__";
+    background-image: linear-gradient(180deg, #d6b77a 0%, #b8975e 60%, #8a7650 100%);
+  }
+
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 .4rem; color: var(--foam); text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0 0 1.4rem; }
+  .lead strong { color: var(--ink); }
+  a { color: var(--foam); }
+
+  /* Frosted glass cards, like Homepage's service cards */
+  .card {
+    background: linear-gradient(135deg, rgba(40, 80, 115, .55), rgba(15, 40, 65, .45));
+    border: 1px solid rgba(200, 240, 255, .18); border-top-color: rgba(220, 245, 255, .35);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 8px 24px rgba(0, 0, 0, .25);
+    padding: 1.1rem 1.2rem; margin: 0 0 1rem;
+  }
+  .card h2 { margin: 0 0 .5rem; font-size: 1.15rem; color: var(--sky); }
+  .card p { margin: 0 0 .5rem; }
+  .card > :last-child { margin-bottom: 0; }
+
+  /* The "leave it on" card */
+  .key { border-color: rgba(214, 183, 122, .55); border-top-color: rgba(230, 205, 150, .75); }
+  .key h2 { color: var(--sand); }
+  .key svg { display: block; width: 100%; height: auto; margin: .4rem 0 .7rem; }
+  .key .small { font-size: .92rem; color: var(--muted); }
+
+  /* Steps */
+  .step { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; align-items: start; }
+  .num {
+    width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+    background: rgba(79, 193, 255, .15); border: 1px solid rgba(79, 193, 255, .5); color: var(--sky);
+  }
+  .step h2 { margin: .25rem 0 .2rem; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 3rem; padding: .7rem 1.2rem; margin: .5rem 0 .4rem;
+    border-radius: 10px; text-decoration: none; font-weight: 650; font-size: 1.05rem;
+    background: linear-gradient(180deg, #5cc8ff, #2f9fe0); color: #04223a;
+    box-shadow: 0 4px 16px rgba(79, 193, 255, .35); transition: transform .1s, box-shadow .2s;
+  }
+  .btn:hover { box-shadow: 0 0 22px rgba(79, 193, 255, .6); }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 2px solid var(--foam); outline-offset: 3px; }
+  .tv { margin-top: .4rem; font-size: .95rem; }
+  .tv ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+  .tv li { margin: 0 0 .4rem; }
+
+  /* FAQ */
+  details + details { border-top: 1px solid rgba(200, 240, 255, .12); margin-top: .7rem; padding-top: .7rem; }
+  summary { cursor: pointer; font-weight: 600; color: var(--foam); }
+  details p { margin: .4rem 0 0; }
+  .help { text-align: center; color: var(--foam); }
+  .help strong { color: var(--sand); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .flow { animation: none !important; } }
+  .flow { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
 </style>
 </head>
 <body>
-<h1>Hi! Let's get you watching.</h1>
+<main>
+  <h1>Hi! Let's get you connected.</h1>
+  <p class="lead">My server is private. You reach it with <strong>Tailscale</strong>, a free app. <strong>About 5 minutes</strong>, plus waiting for my invite.</p>
 
-<p>My movie server is private: it isn't on the open internet. You reach it through <strong>Tailscale</strong>, a free app that makes a private connection between your device and my server. Setup takes about 5 minutes.</p>
+  <section class="card key">
+    <h2>How it works</h2>
+    <svg viewBox="0 0 340 346" role="img" aria-label="Two stages. After you sign in: your phone and laptop are linked in your own private network, and my server isn't there yet. After you accept my invite: my server joins your private network and your devices reach it directly.">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <g id="phone"><rect width="22" height="36" rx="4" fill="#0d3a57" stroke="#b3ecff" stroke-width="2"/><circle cx="11" cy="30" r="1.6" fill="#b3ecff"/></g>
+        <g id="laptop"><rect x="6" width="36" height="22" rx="2" fill="#0d3a57" stroke="#b3ecff" stroke-width="2"/><path d="M0 25 h48 l-3 5 h-42 z" fill="#b3ecff"/></g>
+        <g id="server"><rect width="44" height="48" rx="5" fill="#0d3a57" stroke="#4fc1ff" stroke-width="2"/><path d="M8 14 h28 M8 24 h28 M8 34 h28" stroke="#4fc1ff" stroke-width="2"/></g>
+      </defs>
 
-<h2>1. Install Tailscale</h2>
-<p>Install it on each device you'll watch on, from <a href="https://tailscale.com/download">tailscale.com/download</a> or your device's app store (iPhone, iPad, Android, Mac, Windows).</p>
-<p>Watching on a TV? Text me what kind it is and I'll help.</p>
+      <!-- Stage 1: after you sign in -->
+      <text x="0" y="14" fill="#4fc1ff" font-size="13" font-weight="700">1. After you sign in</text>
+      <rect x="4" y="26" width="172" height="100" rx="12" fill="rgba(179,236,255,.04)" stroke="#b3ecff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+      <g stroke="#4fc1ff" stroke-width="2.5" fill="none" filter="url(#glow)">
+        <line class="flow" x1="54" y1="62" x2="114" y2="88"/>
+      </g>
+      <use href="#phone" x="30" y="38"/>
+      <use href="#laptop" x="112" y="82"/>
+      <text x="12" y="142" fill="#8fb8cf" font-size="12">your own private network</text>
+      <g opacity=".3"><use href="#server" x="252" y="46"/></g>
+      <text x="274" y="112" fill="#8fb8cf" font-size="12" text-anchor="middle">My server</text>
+      <text x="274" y="128" fill="#d6b77a" font-size="12" text-anchor="middle">not there yet</text>
 
-<h2>2. Make a free account</h2>
-<p>Open Tailscale and sign in with <strong>Google, Apple, Microsoft or GitHub</strong>. That creates your free account. Tailscale has no passwords of its own, so there's nothing new to remember.</p>
+      <!-- Stage 2: after you accept my invite. A mesh: every device links straight to every other -->
+      <text x="0" y="184" fill="#4fc1ff" font-size="13" font-weight="700">2. After you accept my invite</text>
+      <rect x="4" y="196" width="332" height="124" rx="12" fill="rgba(179,236,255,.04)" stroke="#b3ecff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+      <g stroke="#4fc1ff" stroke-width="2.5" fill="none" filter="url(#glow)">
+        <line class="flow" x1="54" y1="232" x2="114" y2="266"/>
+        <line class="flow" x1="54" y1="224" x2="252" y2="246"/>
+        <line class="flow" x1="160" y1="276" x2="252" y2="262"/>
+      </g>
+      <use href="#phone" x="30" y="208"/>
+      <use href="#laptop" x="112" y="260"/>
+      <use href="#server" x="252" y="228"/>
+      <text x="274" y="296" fill="#e6f7ff" font-size="12" text-anchor="middle">My server</text>
+      <text x="12" y="338" fill="#8fb8cf" font-size="12">each device links straight to the others</text>
+    </svg>
+    <p>Installing it isn't enough on its own: you're connected to my server <strong>once you accept my invite</strong>.</p>
+    <p><strong>Not a regular VPN.</strong> Only my server goes through Tailscale; your browsing and apps go the normal way. Turn it on when you watch, or just leave it on. Either way, nothing else changes.</p>
+  </section>
 
-<h2>3. Send me your email</h2>
-<p><strong>Text me</strong> the email address you want the invite sent to. I'll send you an invite to my server.</p>
+  <section class="card step">
+    <div class="num">1</div>
+    <div>
+      <h2>Install Tailscale</h2>
+      <p>On <strong>every device</strong> you want to watch on.</p>
+      <a class="btn" href="https://tailscale.com/download">Download Tailscale</a>
+      <details class="tv">
+        <summary>Watching on a TV?</summary>
+        <p>Install Tailscale on the TV too, and sign in with <strong>the same account</strong> as your phone.</p>
+        <ul>
+          <li><strong>Apple TV</strong> (tvOS 17 or later): open the App Store on the Apple TV, search for Tailscale, then select <strong>Get</strong>.</li>
+          <li><strong>Android TV or Google TV:</strong> install Tailscale from Google Play on the TV. To sign in, it shows a code you enter from your phone.</li>
+          <li><strong>Fire TV:</strong> Tailscale isn't in Amazon's app store. DM me and I'll walk you through it.</li>
+          <li><strong>Samsung, LG or Roku TVs:</strong> there's no Tailscale app for these. Plug in an Apple TV or Google TV device instead.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
 
-<h2>4. Accept the invite</h2>
-<p>Open the invite email and accept it while signed in to Tailscale. Then text me, and I'll send you the link to the next page, which walks you through the rest.</p>
+  <section class="card step">
+    <div class="num">2</div>
+    <div>
+      <h2>Sign in</h2>
+      <p>With Google, Apple, Microsoft or GitHub. That makes your own private network. My server isn't in it yet.</p>
+    </div>
+  </section>
 
-<p class="note">Stuck anywhere? Just text me.</p>
+  <section class="card step">
+    <div class="num">3</div>
+    <div>
+      <h2>DM me your email</h2>
+      <p>I'll send an invite there.</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">4</div>
+    <div>
+      <h2>Accept the invite</h2>
+      <p>Now my server is in your network, on every device signed in to your account. Add a device later? Just install Tailscale and sign in. DM me, and I'll send you the next link.</p>
+    </div>
+  </section>
+
+  <p class="help">Stuck? <strong>Just DM me.</strong></p>
+</main>
+
 </body>
 </html>
