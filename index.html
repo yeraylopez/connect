@@ -79,6 +79,11 @@
   .btn:hover { box-shadow: 0 0 22px rgba(79, 193, 255, .6); }
   .btn:active { transform: scale(.98); }
   .btn:focus-visible { outline: 2px solid var(--foam); outline-offset: 3px; }
+  .btn.off { background: rgba(127, 219, 255, .12); color: var(--muted); box-shadow: none; border: 1px solid rgba(200, 240, 255, .2); }
+  .btn.on { animation: lit 1.2s ease-out 1; }
+  @keyframes lit { 0% { box-shadow: 0 0 0 0 rgba(79, 193, 255, .9); } 100% { box-shadow: 0 0 0 18px rgba(79, 193, 255, 0), 0 4px 16px rgba(79, 193, 255, .35); } }
+  .status { font-size: .92rem; color: var(--muted); }
+  .status.ok { color: var(--sand); font-weight: 600; }
   .tv { margin-top: .4rem; font-size: .95rem; }
   .tv ul { margin: .4rem 0 0; padding-left: 1.2rem; }
   .tv li { margin: 0 0 .4rem; }
@@ -89,7 +94,7 @@
   details p { margin: .4rem 0 0; }
   .help { text-align: center; color: var(--foam); }
   .help strong { color: var(--sand); }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .flow { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn.on { animation: none; } .flow { animation: none !important; } }
   .flow { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
   @keyframes flow { to { stroke-dashoffset: -20; } }
 </style>
@@ -179,12 +184,41 @@
     <div class="num">4</div>
     <div>
       <h2>Accept the invite</h2>
-      <p>Now my server is in your network, on every device signed in to your account. Add a device later? Just install Tailscale and sign in. DM me, and I'll send you the next link.</p>
+      <p>Now my server is in your network, on every device signed in to your account.</p>
+      <a id="go" class="btn off" href="https://guide.home.yeraylopez.me">Open the guide</a>
+      <p id="status" class="status">Waiting for a connection. Is Tailscale on?</p>
     </div>
   </section>
 
   <p class="help">Stuck? <strong>Just DM me.</strong></p>
 </main>
+
+<script>
+  // Light up "Open the guide" once the guide answers. It only answers over Tailscale,
+  // after the invite is accepted. If a browser blocks this check, the button still works.
+  {
+    const go = document.getElementById('go'), status = document.getElementById('status');
+    const url = go.href;
+    let timer;
+    const check = async () => {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 4000);
+      try {
+        await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl.signal });
+        go.classList.remove('off'); go.classList.add('on');
+        status.textContent = "You're connected!";
+        status.classList.add('ok');
+        clearInterval(timer);
+      } catch (e) {
+        /* not reachable yet; try again */
+      } finally {
+        clearTimeout(t);
+      }
+    };
+    check();
+    timer = setInterval(check, 5000);
+  }
+</script>
 
 </body>
 </html>
